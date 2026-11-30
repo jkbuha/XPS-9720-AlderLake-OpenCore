@@ -56,7 +56,7 @@ Graphics needs both halves of WhateverXe:
 1. `EFI/OC/Kexts/WhateverXe.kext` (in this repo): the Lilu plugin, built from `xps-unified`.
 2. **WhateverXe Graphics** 0.4.4 (Apple's Tiger Lake driver bundles in `/Library/Extensions`); see the [WhateverXe README](https://github.com/b00t0x/WhateverXe).
 
-The kext is `xps-unified` on the WhateverXe 0.8.3 base. As in the 0.8.3 setup, AMFI stays on: [AMFIAnchor](https://github.com/b00t0x/AMFIAnchor) 0.1.2 and `AMFIAnchorInjector.kext` (the Graphics signing CA) load right after Lilu, in place of AMFIPass 1.4.1 Mod, whose entry is left disabled.
+The kext in this repo is `xps-unified` on the WhateverXe 0.8.3 base. The `xps-unified` branch itself has since moved to the 0.8.6 base, which is verified on the XPS 13 9320 but **not yet tested on this laptop**; until it is, this repo stays on the 0.8.3-base kext and Graphics 0.4.4. As in the 0.8.3 setup, AMFI stays on: [AMFIAnchor](https://github.com/b00t0x/AMFIAnchor) 0.1.2 and `AMFIAnchorInjector.kext` (the Graphics signing CA) load right after Lilu, in place of AMFIPass 1.4.1 Mod, whose entry is left disabled.
 
 Boot-args specific to this machine (all in `config-igpu.plist`):
 
