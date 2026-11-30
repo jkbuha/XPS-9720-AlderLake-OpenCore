@@ -8,7 +8,7 @@
 | --- | --- |
 | macOS Version | 26.7.3 (Tahoe) |
 | SMBios | MacBookAir9,1 |
-| iGPU driver | [WhateverXe](https://github.com/jkbuha/WhateverXe/tree/xps-unified) (`xps-unified`) + WhateverXe Graphics |
+| iGPU driver | [WhateverXe](https://github.com/jkbuha/WhateverXe/tree/wex-9720-086) (`wex-9720-086`, 0.8.6 base) + WhateverXe Graphics 0.4.5 |
 
 # Hardware Specifications
 
@@ -40,9 +40,9 @@
 The XPS 17 9720 runs macOS Tahoe in two ways from the same EFI:
 
 - **iGPU** (`config-igpu.plist`): native **Iris Xe acceleration** with b00t0x's [WhateverXe](https://github.com/b00t0x/WhateverXe)
-  plus the XPS fixes on the `xps-unified` branch of [jkbuha/WhateverXe](https://github.com/jkbuha/WhateverXe/tree/xps-unified).
-  The internal panel, HDMI on both USB-C ports, display sleep and hibernation all work. The same kext runs the XPS 13 9320
-  (Raptor Lake) and XPS 13 9310 (Tiger Lake).
+  plus this laptop's fixes on the `wex-9720-086` branch of [jkbuha/WhateverXe](https://github.com/jkbuha/WhateverXe/tree/wex-9720-086).
+  The internal panel, HDMI on both USB-C ports, display sleep and hibernation all work. The XPS 13 9320 and 9310 currently
+  use the `xps-unified` branch; the two branches will be merged again on the next WhateverXe 0.8.x release.
 - **eGPU** (`config-egpu.plist`): the daily-driver setup with an AMD Radeon on Thunderbolt (WhateverGreen, no WhateverXe).
 
 `config.plist` is the one OpenCore boots; copy whichever you want over it (see [Tools](#tools)).
@@ -53,10 +53,10 @@ only the boot-args differ.
 
 Graphics needs both halves of WhateverXe:
 
-1. `EFI/OC/Kexts/WhateverXe.kext` (in this repo): the Lilu plugin, built from `xps-unified`.
-2. **WhateverXe Graphics** 0.4.4 (Apple's Tiger Lake driver bundles in `/Library/Extensions`); see the [WhateverXe README](https://github.com/b00t0x/WhateverXe).
+1. `EFI/OC/Kexts/WhateverXe.kext` (in this repo): the Lilu plugin, built from `wex-9720-086` 62cbdc7 (WhateverXe 0.8.6 base, UUID `0AA267A5`).
+2. **WhateverXe Graphics** 0.4.5 (Apple's Tiger Lake driver bundles in `/Library/Extensions`); see the [WhateverXe README](https://github.com/b00t0x/WhateverXe).
 
-The kext in this repo is `xps-unified` on the WhateverXe 0.8.3 base. The `xps-unified` branch itself has since moved to the 0.8.6 base, which is verified on the XPS 13 9320 but **not yet tested on this laptop**; until it is, this repo stays on the 0.8.3-base kext and Graphics 0.4.4. As in the 0.8.3 setup, AMFI stays on: [AMFIAnchor](https://github.com/b00t0x/AMFIAnchor) 0.1.2 and `AMFIAnchorInjector.kext` (the Graphics signing CA) load right after Lilu, in place of AMFIPass 1.4.1 Mod, whose entry is left disabled.
+This is the exact build running on this laptop since 27 Nov 2026 (Metal 2, 1536 MB). It is upstream 0.8.6 plus the 9720 fixes, with brandonedley's `-wex-s0-csb-resync` and `-wex-d13-dc9-pwroff`. As in the 0.8.3 setup, AMFI stays on: [AMFIAnchor](https://github.com/b00t0x/AMFIAnchor) 0.1.2 and `AMFIAnchorInjector.kext` (the Graphics signing CA) load right after Lilu, in place of AMFIPass 1.4.1 Mod, whose entry is left disabled.
 
 Boot-args specific to this machine (all in `config-igpu.plist`):
 
