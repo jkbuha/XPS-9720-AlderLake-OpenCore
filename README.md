@@ -62,10 +62,6 @@ Boot-args specific to this machine (all in `config-igpu.plist`):
 
 | Boot-arg | Purpose |
 | --- | --- |
-| `-wex-panel-handoff` | Admits the firmware-trained eDP panel port, which the BIOS leaves in "mode 0" |
-| `-wex-edp-keep` | Keeps the firmware-trained eDP link instead of retraining it (retraining froze the machine) |
-| `-wex-edp-blank` | Display sleep blanks the panel instead of a full link teardown |
-| `-wex-no-edp-hpd` | Masks the spurious panel hot-plug pulse that hard-hung display wake |
 | `-wex-resume-park` | Clean display hand-over on hibernation resume |
 | `-wex-tc1-legacy -wex-tc4-legacy` | The USB-C ports' HDMI is wired as legacy DP/HDMI, not Type-C alt mode |
 | `-wex-audio-wake -wex-audio-pinbuf -wex-dp-audio -wex-hdmi-audio` | iGPU HDMI/DP audio (see [HDMI/DP audio](#hdmidp-audio-igpu)) |
@@ -74,8 +70,14 @@ Boot-args specific to this machine (all in `config-igpu.plist`):
 | `-btleadv -btleadvnodupfilter` | BTLEAdvFixup: Continuity advertising, incl. iPhone → Mac Universal Clipboard |
 | `-itlawdl*`, `itlawdl*=` | ForbiddenItlwm AWDL (AirDrop) options |
 
-The eDP fixes come from nickk19 (`-wex-edp-keep`, `-wex-edp-blank`) and this machine's bring-up (`-wex-no-edp-hpd`);
-the ADL-H hand-off/CDCLK/IRQ fixes are renedis' port of Thatisjigen's work.
+The ADL-H hand-off/CDCLK/IRQ fixes are renedis' port of Thatisjigen's work.
+
+**Removed eDP switches (5 Dec 2026).** Earlier configs also carried `-wex-panel-handoff`, `-wex-edp-keep`, `-wex-edp-blank`
+and `-wex-no-edp-hpd`. They belonged to the 0.8.3-era fork; the `wex-9720-086` build above does not contain them, so they
+had no effect, and they are no longer in the configs. Since WhateverXe 0.8.3, upstream handles the firmware's eDP "mode 0"
+hand-off itself. If your panel needs the keep-link path (some 4K/OLED eDP 1.4 panels do), see
+[jkbuha/XPS-9720-AlderLake-OpenCore#1](https://github.com/jkbuha/XPS-9720-AlderLake-OpenCore/issues/1) and
+[b00t0x/WhateverXe#257](https://github.com/b00t0x/WhateverXe/issues/257).
 
 # HDMI/DP audio (iGPU)
 

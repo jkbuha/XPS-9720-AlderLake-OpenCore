@@ -1799,7 +1799,7 @@
 				AAAAAAAAAAAAAAAAAAA=
 				</data>
 				<key>boot-args</key>
-				<string>-v keepsyms=1 -lilubetaall -ctrsmt -no_compat_check hbfx-ahbm=3 agdpmod=pikera -btlfxnvramcheck -btlfxboardid -btlfxallowanyaddr -amfipassbeta -wegswitchgpu -allow3d -disablegfxfirmware -wex-no-edp-hpd -wex-edp-keep -wex-edp-blank -wex-resume-park -wex-tc1-legacy -wex-tc4-legacy -wex-panel-handoff -btleadv -btleadvnodupfilter -itlawdlcoexprobe -itlawdliface -itlawdlnativeup -itlawdlcoexrx -itlawdlcoextx -itlawdlcoexmulti -itlawdlcoexdata -itlawdlmitx -itlawdlelicit -itlawdlcaps -itlawdlsvcmerge -itlawdlawsync itlawdlintcoal=4 -itlawdlcoexbatx -itlawdlcoexpeerpause -itlawdlcoexbatrace itlawdltxqueue=4096 itlawdltxpool=4096 -wex-hdmi-audio -wex-audio-wake -wex-audio-pinbuf -wex-dp-audio -wex-s0-csb-resync -wex-d13-dc9-pwroff</string>
+				<string>-v keepsyms=1 -lilubetaall -ctrsmt -no_compat_check hbfx-ahbm=3 agdpmod=pikera -btlfxnvramcheck -btlfxboardid -btlfxallowanyaddr -amfipassbeta -wegswitchgpu -allow3d -disablegfxfirmware -wex-resume-park -wex-tc1-legacy -wex-tc4-legacy -btleadv -btleadvnodupfilter -itlawdlcoexprobe -itlawdliface -itlawdlnativeup -itlawdlcoexrx -itlawdlcoextx -itlawdlcoexmulti -itlawdlcoexdata -itlawdlmitx -itlawdlelicit -itlawdlcaps -itlawdlsvcmerge -itlawdlawsync itlawdlintcoal=4 -itlawdlcoexbatx -itlawdlcoexpeerpause -itlawdlcoexbatrace itlawdltxqueue=4096 itlawdltxpool=4096 -wex-hdmi-audio -wex-audio-wake -wex-audio-pinbuf -wex-dp-audio -wex-s0-csb-resync -wex-d13-dc9-pwroff</string>
 				<key>csr-active-config</key>
 				<data>
 				AwgAAA==
